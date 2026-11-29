@@ -1,0 +1,15 @@
+title: "Đồ án Tiền xử lý Dữ liệu"
+author: "<Họ và tên - MSSV>"
+logo: ""
+
+execute:
+  execute_notebooks: auto
+
+repository:
+  url: https://github.com/Thanhtung46/24127583
+  path_to_book: book
+  branch: main
+
+html:
+  use_issues_button: false
+  use_repository_button: true

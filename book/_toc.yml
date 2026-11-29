@@ -1,0 +1,15 @@
+format: jb-book
+root: index
+chapters:
+  # Phần (a): giữ lại 1 trong 2 nhóm dưới đây sau khi chọn dạng dữ liệu
+  - file: 01_EDA_tabular
+  - file: 02_preprocessing_tabular
+  - file: 03_temporal_preprocessing
+
+  # Phần (b): giữ lại 1 trong 2 nhóm dưới đây sau khi chọn dạng dữ liệu
+  - file: 04_EDA_image
+  - file: 05_preprocessing_image
+  - file: 06_text_preprocessing
+
+  # Báo cáo tổng hợp
+  - file: report

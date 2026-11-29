@@ -1,0 +1,31 @@
+# Core data science
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+
+# Visualization
+matplotlib
+seaborn
+missingno
+
+# Imbalanced data
+imbalanced-learn
+
+# Image / Text / Time series (bỏ comment hoặc giữ lại tùy phần bạn chọn)
+# opencv-python
+# Pillow
+# ImageHash
+# nltk
+# spacy
+# tokenizers
+# gensim
+# sentence-transformers
+# holidays
+# umap-learn
+
+# Jupyter Book & Notebook
+jupyter-book
+jupyterlab
+ipykernel
