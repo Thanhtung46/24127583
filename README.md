@@ -9,10 +9,10 @@
 ---
 
 ## 2. Mô tả tập dữ liệu
-- **Phần (a) — `<Dữ liệu bảng / Chuỗi thời gian>`:**
-  - Tên tập dữ liệu: `<Tên dataset>`
-  - Nguồn (Kaggle / Hugging Face): `<Link công khai>`
-  - Mô tả ngắn: `<Số dòng, số cột / khoảng thời gian, đặc điểm chính>`
+- **Phần (a) — Dữ liệu dạng bảng (Tabular Data):**
+  - Tên tập dữ liệu: `previous_application.csv` (*Home Credit Default Risk*)
+  - Nguồn (Kaggle / Hugging Face): [Home Credit Default Risk — Kaggle](https://www.kaggle.com/competitions/home-credit-default-risk/data)
+  - Mô tả ngắn: Gồm `1,670,214` bản ghi gốc × `37` thuộc tính (kết hợp cả thuộc tính số và phân loại, 14 cột thiếu $\ge 5\%$). Đồ án lọc bài toán phân loại nhị phân `Approved` (78.10%) vs `Refused` (21.90%) trên `1,327,459` bản ghi (`12` cột thiếu $\ge 5\%$).
 - **Phần (b) — `<Ảnh số / Văn bản>`:**
   - Tên tập dữ liệu: `<Tên dataset>`
   - Nguồn (Kaggle / Hugging Face): `<Link công khai>`
