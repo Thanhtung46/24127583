@@ -1,5 +1,7 @@
 """Tiện ích tải và chuẩn bị dữ liệu dạng bảng cho Phần (a)."""
 
+import urllib.request
+import zipfile
 from pathlib import Path
 from typing import Optional
 
@@ -8,7 +10,13 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 RANDOM_STATE: int = 42
-DEFAULT_RAW_PATH: Path = Path(__file__).resolve().parent.parent / "data" / "raw" / "previous_application.csv"
+RAW_DIR: Path = Path(__file__).resolve().parent.parent / "data" / "raw"
+DEFAULT_RAW_PATH: Path = RAW_DIR / "previous_application.csv"
+DEFAULT_IMDB_PATH: Path = RAW_DIR / "IMDB Dataset.csv"
+IMDB_HF_URL: str = (
+    "https://huggingface.co/datasets/Q-b1t/IMDB-Dataset-of-50K-Movie-Reviews-Backup"
+    "/resolve/main/archive.zip"
+)
 BINARY_CLASSES: tuple[str, str] = ("Approved", "Refused")
 DAYS_PLACEHOLDER: float = 365243.0
 
@@ -101,3 +109,25 @@ def replace_days_placeholder(
         cleaned.loc[mask, col] = np.nan
 
     return cleaned
+
+
+def load_imdb_reviews(data_path: Optional[Path | str] = None) -> pd.DataFrame:
+    """Đọc tập dữ liệu IMDB 50K Movie Reviews và tự động tải từ Hugging Face nếu chưa có.
+
+    Args:
+        data_path: Đường dẫn tới file `IMDB Dataset.csv`. Nếu None dùng mặc định trong `data/raw/`.
+
+    Returns:
+        DataFrame gồm cột `review`, `sentiment`, và cột nhị phân `TARGET` (`positive`=1, `negative`=0).
+    """
+    resolved_path = Path(data_path) if data_path is not None else DEFAULT_IMDB_PATH
+    if not resolved_path.exists():
+        resolved_path.parent.mkdir(parents=True, exist_ok=True)
+        zip_path = resolved_path.parent / "imdb_archive.zip"
+        urllib.request.urlretrieve(IMDB_HF_URL, zip_path)
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            zf.extractall(resolved_path.parent)
+
+    df = pd.read_csv(resolved_path)
+    df["TARGET"] = (df["sentiment"] == "positive").astype(int)
+    return df

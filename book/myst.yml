@@ -1,0 +1,19 @@
+version: 1
+project:
+  title: Đồ án Tiền xử lý Dữ liệu
+  authors:
+    - name: Nguyễn Thanh Tùng (MSSV 24127583)
+  github: https://github.com/Thanhtung46/24127583
+  toc:
+    - file: index.md
+    - file: 01_EDA_tabular.ipynb
+    - file: 02_preprocessing_tabular.ipynb
+    - file: 03_EDA_text.ipynb
+    - file: 04_preprocessing_text.ipynb
+    - file: report.md
+site:
+  title: Đồ án Tiền xử lý Dữ liệu — 24127583
+  options:
+    logo: ''
+    folders: true
+  template: book-theme

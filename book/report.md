@@ -23,9 +23,26 @@
 - **Chi phí tính toán vs Độ chính xác:** `k-NN (k=10)` và `MICE` cho sai số điền khuyết thấp hơn ~25% so với `Median`, nhưng chi phí $O(n^2)$ không khả thi trực tiếp trên 1.33 triệu dòng nếu không lấy mẫu phân tầng hoặc phân cụm trước.
 - **Đánh đổi Precision–Recall:** Khi tái cân bằng bằng `SMOTE`, Recall macro tăng mạnh giúp giảm bỏ sót hồ sơ rủi ro, nhưng Precision giảm từ `0.8288` xuống `0.7044` (tăng tỉ lệ cảnh báo nhầm) — cần điều chỉnh ngưỡng phân loại theo khẩu vị rủi ro thực tế của ngân hàng.
 
-## 2. Tổng hợp kết quả Phần (b)
-- So sánh định lượng / Ablation study giữa các kỹ thuật tiền xử lý.
-- Phân tích tác động lên không gian đặc trưng và hiệu năng mô hình.
+## 2. Tổng hợp kết quả Phần (b) — Dữ liệu Văn bản (`IMDB Dataset of 50K Movie Reviews`)
+
+### 2.1. Tóm tắt phát hiện từ Text EDA (`03_EDA_text.ipynb`)
+- **Quy mô & Đặc điểm:** `50,000` mẫu cân bằng tuyệt đối (`25,000 positive` / `25,000 negative`), `0` giá trị thiếu, `418` review trùng lặp, và **`29,200` mẫu (`58.4%`) chứa thẻ HTML `<br />`**.
+- **Độ dài & Mann-Whitney U:** Trung bình ~230 từ/review; `word_len` khác biệt nhẹ có ý nghĩa thống kê ($p = 0.0287 < 0.05$), còn `char_len` không khác biệt ($p = 0.1733$).
+- **Từ vựng & Zipf:** `TTR` toàn tập = `0.00849` ($|V|=99,420, N=11,709,196$). Biểu đồ log-log khớp chặt định luật Zipf với **$R^2 = 0.9723$**, hệ số góc **$\alpha = 1.7416$**.
+
+### 2.2. Tổng hợp so sánh định lượng các kỹ thuật Tiền xử lý Văn bản (`04_preprocessing_text.ipynb`)
+
+| Hạng mục | Phương pháp so sánh | Chỉ số định lượng chính | Kết luận & Lựa chọn |
+| :--- | :--- | :--- | :--- |
+| **Chuẩn hóa văn bản** | Lowercase $\rightarrow$ HTML/URL/@/# $\rightarrow$ Ký tự đặc biệt & số $\rightarrow$ Khoảng trắng | Từ vựng giảm từ `136,699` $\rightarrow$ `49,958` (`-63.45%` tổng thể); `avg_chars` giảm `1309.00` $\rightarrow$ `1247.89` | Loại bỏ dấu câu/HTML giảm mạnh nhiễu từ vựng mà vẫn giữ nguyên ý nghĩa từ phủ định. |
+| **4 chiến lược Tokenization** | Word, Sentence, Character, Subword BPE (`tokenizers`) | `Word`: OOV `1.257%`; `Sentence`: OOV `97.647%`; `Char`: OOV `0%` (dài `1230.04`); **`BPE (7,932)`**: **OOV `0.000%`**, dài `264.02` | **Subword BPE** cân bằng tốt nhất giữa kích thước từ điển gọn và triệt tiêu OOV trên tập Test. |
+| **Loại bỏ Stop words** | Trước vs Sau lọc stop words (`NLTK`) | Vocab: `46,591` $\rightarrow$ `46,447`; `NB Acc/F1`: `0.8435` $\rightarrow$ **`0.8545`**; `mean MI`: `0.000528` $\rightarrow$ `0.000487` | Cải thiện Naive Bayes (+1.10%), nhưng cần cẩn trọng vì stop words mặc định chứa từ phủ định (`not`, `no`). |
+| **Stemming & Lemmatization** | Raw, Porter, Snowball, WordNet Lemmatizer | `Porter` collision `32.34%` (F1=`0.8668`); `Snowball` `33.29%` (F1=`0.8659`); **`WordNet`** `10.79%` (**F1=`0.8678`**) | Lemmatization ít làm gộp nhầm từ khác nghĩa hơn Stemming nên giữ hiệu năng CV5 tốt hơn. |
+| **Vector hóa không gian** | BoW, TF-IDF (1,2,3-gram), Word2Vec (`PyTorch 64d`) | `BoW`: sparsity `98.78%`, sil=`0.0077`; `TF-IDF`: sparsity `98.65%`, sil=`0.0029`; **`Word2Vec`**: sparsity `0%`, **sil=`0.0170`** | Word2Vec tự cài bằng PyTorch tạo không gian dày gọn nhẹ và tách cụm tốt nhất trong 3 phương pháp. |
+| **Sentence Transformer `[Nâng cao]`** | TF-IDF (1,2-gram) vs `all-MiniLM-L6-v2` (384d) | `K-Means silhouette`: TF-IDF `0.0087` vs **MiniLM `0.0594`**; `LinearSVC F1`: **TF-IDF `0.8530`** vs MiniLM `0.7749` | MiniLM vượt trội ở gom cụm ngữ nghĩa không giám sát (gấp ~6.8 lần), nhưng bị cắt chuỗi >256 token nên thua TF-IDF khi phân loại review dài. |
+
+---
 
 ## 3. Kết luận & Bài học rút ra
-- Tóm tắt những phát hiện chính và hạn chế cần khắc phục.
+- **Không có một kỹ thuật tiền xử lý "vạn năng":** Lựa chọn pipeline phải dựa trên kiểm định thống kê (`D'Agostino-Pearson`, `Little's MCAR`, `KS test`, `Levene`, `Mann-Whitney U`) và đặc thù bài toán (giữ ngoại lai khoản vay lớn ở Phần a; cân nhắc từ phủ định & độ dài văn bản ở Phần b).
+- **Chống rò rỉ dữ liệu là nguyên tắc sống còn:** Tách `Train / Test` phân tầng trước mọi bước học tham số (`Imputer`, `Scaler`, `OOF Target Encoding`, `BPE`, `TF-IDF`, `SMOTE`) đảm bảo kết quả đánh giá phản ánh trung thực năng lực mô hình ngoài thực tế.
