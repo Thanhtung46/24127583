@@ -18,3 +18,8 @@ data/processed/*
 .DS_Store
 .vscode/
 .idea/
+
+# Local notes & planning
+sumary_PreProcess.md
+plan_PartA.md
+GEMINI.md
