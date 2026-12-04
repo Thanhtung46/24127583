@@ -13,6 +13,7 @@
   - Tên tập dữ liệu: `previous_application.csv` (*Home Credit Default Risk*)
   - Nguồn (Kaggle / Hugging Face): [Home Credit Default Risk — Kaggle](https://www.kaggle.com/competitions/home-credit-default-risk/data)
   - Mô tả ngắn: Gồm `1,670,214` bản ghi gốc × `37` thuộc tính (kết hợp cả thuộc tính số và phân loại, 14 cột thiếu $\ge 5\%$). Đồ án lọc bài toán phân loại nhị phân `Approved` (78.10%) vs `Refused` (21.90%) trên `1,327,459` bản ghi (`12` cột thiếu $\ge 5\%$).
+  - Chiến lược xử lý dữ liệu lớn: Phần **EDA** tính thống kê tổng quát trên toàn tập và dùng **lấy mẫu phân tầng cố định (*Stratified Sampling*)** (`20,000`–`50,000` dòng) cho trực quan hóa và kiểm định phức tạp cao; phần **Tiền xử lý** đánh giá thuật toán $O(n^2)$ trên batch phân tầng đại diện (`30,000` dòng) và chạy pipeline tối ưu theo **chunk (`100,000` dòng/chunk)** trên toàn bộ `1,327,459` bản ghi (`1,061,967` train / `265,492` test).
 - **Phần (b) — Dữ liệu văn bản (Text Data):**
   - Tên tập dữ liệu: `IMDB Dataset of 50K Movie Reviews`
   - Nguồn (Kaggle / Hugging Face): [Q-b1t/IMDB-Dataset-of-50K-Movie-Reviews-Backup — Hugging Face](https://huggingface.co/datasets/Q-b1t/IMDB-Dataset-of-50K-Movie-Reviews-Backup)
@@ -42,4 +43,4 @@ Sau khi build thành công, mở `book/_build/html/index.html` hoặc dùng `jup
 
 ## 4. Tài nguyên tham khảo
 - [Đề bài gốc — Course Lab Book (HCMUS CS)](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/)
-- `<Thêm tài liệu / bài báo / link dataset khác>`
+- [Home Credit Complete EDA + Feature Importance — Kaggle (codename007)](https://www.kaggle.com/code/codename007/home-credit-complete-eda-feature-importance#6.-Pearson-Correlation-of-features)
