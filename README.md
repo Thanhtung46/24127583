@@ -1,7 +1,7 @@
 # Đồ án Tiền xử lý Dữ liệu (Data Preprocessing)
 
 ## 1. Thông tin sinh viên
-- **Họ và tên:** `<Điền họ tên>`
+- **Họ và tên:** `Nguyễn Thanh Tùng`
 - **MSSV:** `24127583`
 - **Môn học:** Khai thác Dữ liệu và Ứng dụng (Data Mining and Applications)
 - **Link Jupyter Book (GitHub Pages):** https://thanhtung46.github.io/24127583/
@@ -18,7 +18,6 @@
   - Nguồn (Kaggle / Hugging Face): [Q-b1t/IMDB-Dataset-of-50K-Movie-Reviews-Backup — Hugging Face](https://huggingface.co/datasets/Q-b1t/IMDB-Dataset-of-50K-Movie-Reviews-Backup)
   - Mô tả ngắn: `50,000` bài đánh giá phim tiếng Anh cân bằng 2 nhãn (`25,000 positive` / `25,000 negative`), có `58.4%` văn bản chứa thẻ HTML `<br />` và nhiều biến thể từ vựng tự nhiên.
 
-> **Lưu ý:** Dữ liệu thô không được push trực tiếp lên repository. Mã tải và chuẩn bị dữ liệu được tích hợp sẵn trong các notebook tương ứng.
 
 ---
 

@@ -6,14 +6,24 @@ project:
   github: https://github.com/Thanhtung46/24127583
   toc:
     - file: index.md
-    - file: 01_EDA_tabular.ipynb
-    - file: 02_preprocessing_tabular.ipynb
-    - file: 03_EDA_text.ipynb
-    - file: 04_preprocessing_text.ipynb
+      title: Giới thiệu Đồ án
+    - title: "Phần A: Dữ liệu Dạng Bảng (Tabular)"
+      children:
+        - file: 01_EDA_tabular.ipynb
+          title: "I. Phân tích Thống kê Khám phá (EDA)"
+        - file: 02_preprocessing_tabular.ipynb
+          title: "II. Pipeline Tiền xử lý & Đánh giá Định lượng"
+    - title: "Phần B: Dữ liệu Văn bản (Text)"
+      children:
+        - file: 03_EDA_text.ipynb
+          title: "I. Phân tích Thống kê Văn bản (Text EDA)"
+        - file: 04_preprocessing_text.ipynb
+          title: "II. Pipeline Tiền xử lý & Đánh giá Văn bản"
     - file: report.md
+      title: Báo cáo Tổng hợp
 site:
   title: Đồ án Tiền xử lý Dữ liệu — 24127583
   options:
     logo: ''
-    folders: true
+    folders: false
   template: book-theme
