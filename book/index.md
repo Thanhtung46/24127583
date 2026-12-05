@@ -58,3 +58,4 @@ Xuyên suốt bốn chương thực nghiệm, toàn bộ mã nguồn đều tuâ
 - **Mô hình tiền huấn luyện (Phần B):** [Sentence Transformer `all-MiniLM-L6-v2` — Hugging Face](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
 - **Đề bài gốc:** [Course Lab Book — Data Preprocessing (HCMUS CS)](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/)
 - **Tham khảo EDA Home Credit:** [Home Credit Complete EDA + Feature Importance — Kaggle (codename007)](https://www.kaggle.com/code/codename007/home-credit-complete-eda-feature-importance#6.-Pearson-Correlation-of-features)
+- **Tham khảo Text EDA & Sentiment Analysis (IMDB):** [Sentiment Analysis: Cleaning, EDA, BERT (88% Acc) — Kaggle (madz2000)](https://www.kaggle.com/code/madz2000/sentiment-analysis-cleaning-eda-bert-88-acc#Description-of-Dataset)

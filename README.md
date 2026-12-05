@@ -27,7 +27,7 @@
 ### Phần B — Dữ liệu Văn bản (*Text Data*)
 - **Tập dữ liệu:** `IMDB Dataset of 50K Movie Reviews`
 - **Nguồn công khai:** [Q-b1t/IMDB-Dataset-of-50K-Movie-Reviews-Backup — Hugging Face](https://huggingface.co/datasets/Q-b1t/IMDB-Dataset-of-50K-Movie-Reviews-Backup)
-- **Mô tả:** `50,000` bài đánh giá phim tiếng Anh cân bằng tuyệt đối (`25,000 positive` / `25,000 negative`), `418` bài trùng lặp và `29,200` mẫu (`58.4%`) chứa thẻ HTML `<br />`.
+- **Mô tả:** `50,000` bài đánh giá phim tiếng Anh cân bằng tuyệt đối (`25,000 positive` / `25,000 negative`), `418` bài trùng lặp và `29,202` mẫu (`58.40%`) chứa thẻ HTML `<br />`.
 - **Chiến lược xử lý:**
   - **Text EDA (`03_EDA_text.ipynb`):** Phân tích toàn bộ `50,000` mẫu (`Mann-Whitney U`, `Word Cloud` tự cài `matplotlib`, Top-50 từ, `TTR`, `Định luật Zipf`).
   - **Tiền xử lý (`04_preprocessing_text.ipynb`):** Tách `Train / Test` phân tầng (`8,000` / `2,000`) chống rò rỉ dữ liệu; so sánh 4 bước chuẩn hóa, 4 chiến lược Tokenization (`BPE`), Stop words (`MI` & `Naive Bayes`), Stemming/Lemmatization (`Collision rate` & `5-fold CV`), Vector hóa (`BoW`, `TF-IDF`, `Word2Vec` tự cài bằng `PyTorch`) và **Sentence Transformer (`all-MiniLM-L6-v2`)**.
@@ -92,3 +92,4 @@ Workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) tự độ
 - **Mô hình tiền huấn luyện (Phần B):** [Sentence Transformer `all-MiniLM-L6-v2` — Hugging Face](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
 - **Đề bài gốc:** [Course Lab Book — Data Preprocessing (HCMUS CS)](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/)
 - **Tham khảo EDA Home Credit:** [Home Credit Complete EDA + Feature Importance — Kaggle (codename007)](https://www.kaggle.com/code/codename007/home-credit-complete-eda-feature-importance#6.-Pearson-Correlation-of-features)
+- **Tham khảo Text EDA & Sentiment Analysis (IMDB):** [Sentiment Analysis: Cleaning, EDA, BERT (88% Acc) — Kaggle (madz2000)](https://www.kaggle.com/code/madz2000/sentiment-analysis-cleaning-eda-bert-88-acc#Description-of-Dataset)
