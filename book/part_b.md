@@ -1,11 +1,13 @@
 # Phần B — Dữ liệu Văn bản (Text)
 
-Phần B trình bày toàn bộ quy trình khám phá thống kê và tiền xử lý ngôn ngữ tự nhiên trên tập dữ liệu **`IMDB Dataset of 50K Movie Reviews`**, gồm `50,000` bài đánh giá phim tiếng Anh cân bằng hai nhãn cảm xúc **`positive` (`25,000`)** và **`negative` (`25,000`)**.
+Rời khỏi thế giới bảng biểu có sẵn lược đồ cột, Phần B đưa chúng ta bước vào địa hạt của ngôn ngữ tự nhiên — nơi dữ liệu không tồn tại dưới dạng con số sẵn có mà là những chuỗi văn bản phi cấu trúc đầy nhiễu cào web, từ viết tắt phủ định và phần đuôi dài hàng chục nghìn từ hiếm. Trên tập chuẩn **`IMDB Dataset of 50K Movie Reviews`** gồm **`50,000`** bài đánh giá phim tiếng Anh cân bằng tuyệt đối hai nhãn cảm xúc **`positive` (`25,000`)** và **`negative` (`25,000`)**, chúng ta không làm sạch văn bản theo thói quen mà kiểm chứng định lượng tác động của từng bước chuẩn hóa, tách từ và biểu diễn ngữ nghĩa.
 
-## 1. Cấu trúc Phần B
+## 1. Lộ trình Phần B
 
-- **[Phần I: Phân tích Thống kê Văn bản (Text EDA)](./03_EDA_text.ipynb):** Khảo sát chất lượng văn bản (`<br />`, trùng lặp), phân phối độ dài & kiểm định `Mann-Whitney U`, Top-50 từ phổ biến, `Word Cloud` (tự cài đặt bằng `matplotlib`), `Type-Token Ratio (TTR)` và kiểm chứng **Định luật Zipf** (*log-log plot*).
-- **[Phần II: Pipeline Tiền xử lý & Đánh giá Văn bản](./04_preprocessing_text.ipynb):** Chuẩn hóa văn bản 4 bước, so sánh 4 chiến lược Tokenization (`Word`, `Sentence`, `Char`, `Subword BPE`), đánh giá Stop words (`MI` & `Naive Bayes`), Stemming/Lemmatization (`Collision rate` & `5-fold CV`), Vector hóa (`BoW`, `TF-IDF`, `Word2Vec` tự cài bằng `PyTorch`) và **Sentence Transformer** (`all-MiniLM-L6-v2`).
+Tương tự Phần A, hai chương của Phần B đi theo mạch từ kiểm toán và khám phá ngôn ngữ sang thực nghiệm so sánh các tầng biểu diễn văn bản.
+
+- **[Phần I: Phân tích Thống kê Văn bản (Text EDA)](./03_EDA_text.ipynb):** Kiểm toán chất lượng dữ liệu (`<br />`, ký tự ngoài ASCII, URL, trùng lặp & xung đột nhãn), phân tích độ dài tài liệu/câu & kiểm định `Mann-Whitney U`, phân tích từ vựng (`Word Cloud` tự cài bằng `matplotlib`, `TTR`, **Định luật Zipf**, *stopwords*, `Bigram`), phân tích ngôn ngữ (`POS Tagging`, kiểm tra ngôn ngữ) và phân tích ngữ nghĩa khám phá (`NMF`, `Cosine Similarity`, `K-Means`, `TruncatedSVD 2D`).
+- **[Phần II: Pipeline Tiền xử lý & Đánh giá Văn bản](./04_preprocessing_text.ipynb):** Chuẩn hóa văn bản 4 bước có bảo toàn phủ định, so sánh 4 chiến lược Tokenization (`Word`, `Sentence`, `Char`, `Subword BPE`), đánh giá tác động hai mặt của lọc *stop words* (`MI` & `Naive Bayes`), đối chiếu Stemming/Lemmatization (`Collision rate` & `5-fold CV`), Vector hóa (`BoW`, `TF-IDF`, `Word2Vec` tự cài bằng `PyTorch`) và **Sentence Transformer** (`all-MiniLM-L6-v2`).
 
 ## 2. Nguồn dữ liệu & Mô hình
 
