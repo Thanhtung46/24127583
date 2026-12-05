@@ -1,10 +1,10 @@
 # Báo cáo Tổng hợp: Phân tích So sánh & Thảo luận
 
-Chương này tổng hợp toàn bộ kết quả định lượng từ **Phần 1 (Dữ liệu Dạng Bảng)** và **Phần 2 (Dữ liệu Văn bản)**, đối chiếu các nguyên lý xử lý đặc thù giữa hai dạng dữ liệu và đúc kết những đánh đổi kỹ thuật quan trọng.
+Chương này tổng hợp toàn bộ kết quả định lượng từ **Phần A (Dữ liệu Dạng Bảng)** và **Phần B (Dữ liệu Văn bản)**, đối chiếu các nguyên lý xử lý đặc thù giữa hai dạng dữ liệu và đúc kết những đánh đổi kỹ thuật quan trọng.
 
 ---
 
-## 1. Tổng hợp Phần 1 — Dữ liệu Dạng Bảng (`previous_application.csv`)
+## 1. Tổng hợp Phần A — Dữ liệu Dạng Bảng (`previous_application.csv`)
 
 ### 1.1. Tóm tắt phát hiện từ EDA (`01_EDA_tabular.ipynb`)
 - **Quy mô & Bài toán mục tiêu:** Từ **`1,670,214` bản ghi × `37` cột** gốc (`0` dòng trùng lặp), hai trạng thái `Canceled` (`18.94%`) và `Unused offer` (`1.58%`) thiếu cột tài chính cốt lõi trên **`96%`** và không phản ánh quyết định thẩm định rủi ro. Bài toán được chốt ở dạng phân loại nhị phân **`Approved` (`TARGET = 0`, `78.10%`, `1,036,781` dòng) vs `Refused` (`TARGET = 1`, `21.90%`, `290,678` dòng)** — tổng **`1,327,459` bản ghi × `38` cột**.
@@ -25,13 +25,13 @@ Chương này tổng hợp toàn bộ kết quả định lượng từ **Phần
 | **Mất cân bằng lớp** | Baseline, SMOTE, ADASYN, Random Under-sampling *(Test gốc `n=6,000`)* | `Baseline`: P=`0.8339`, R=`0.6788`, F1=`0.7143`, AUC=`0.8382`<br>**`SMOTE`**: P=`0.7005`, **R=`0.7577`**, **F1=`0.7150`**, **AUC=`0.8404`**<br>`ADASYN`: F1=`0.6682`; `Under-sampling`: F1=`0.7087` | **`SMOTE`** tối ưu toàn diện (`Recall` `+7.89%`). `ADASYN` tụt `F1` do khuếch đại nhiễu vùng biên chồng lấp; `Under-sampling` gọn nhẹ cho dữ liệu lớn. |
 | **Chunk-based (Mục 8)** | Global Fit trên `X_train_full` + Chunk-wise Transform (`100k`/chunk) | Train: **`1,061,967 × 26`** (`11` chunks, `481.8 MB`)<br>Test: **`265,492 × 26`** (`3` chunks, `120.5 MB`) | Bảo toàn `100%` dữ liệu, đồng nhất thang đo giữa mọi chunk và giữ Peak RAM ổn định. |
 
-### 1.3. Thảo luận đánh đổi & Hạn chế (Phần 1)
+### 1.3. Thảo luận đánh đổi & Hạn chế (Phần A)
 - **Đánh đổi *Accuracy–Scalability*:** Các thuật toán $O(n^2)$ (`k-NN`, `MICE`, `LOF`, `DBSCAN`, `t-SNE`) cung cấp bằng chứng định lượng sâu nhưng không thể chạy trực tiếp trên `1.32` triệu dòng; chiến lược lai **Batch phân tầng (`30k`) + Chunk-based $O(n)$ (`1.32M`)** giải quyết trọn vẹn bài toán bộ nhớ mà không đánh mất dữ liệu đầu ra.
 - **Đánh đổi *Precision–Recall*:** `SMOTE` nâng `Recall macro` lên `0.7577` nhưng kéo `Precision macro` giảm từ `0.8339` xuống `0.7005`. Do `AUC-ROC` ổn định quanh `0.835–0.840`, bước mô hình hóa sau này có thể kết hợp `class_weight="balanced"` hoặc *threshold tuning* trên tập dữ liệu sạch đã xuất.
 
 ---
 
-## 2. Tổng hợp Phần 2 — Dữ liệu Văn bản (`IMDB Dataset of 50K Movie Reviews`)
+## 2. Tổng hợp Phần B — Dữ liệu Văn bản (`IMDB Dataset of 50K Movie Reviews`)
 
 ### 2.1. Tóm tắt phát hiện từ Text EDA (`03_EDA_text.ipynb`)
 - **Quy mô & Nhiễu định dạng:** `50,000` bài đánh giá phim cân bằng tuyệt đối (`25,000 positive` / `25,000 negative`), `0` giá trị thiếu, `418` bài trùng lặp (`0.84%`) và **`29,200` mẫu (`58.4%`) chứa thẻ HTML `<br />`**.
@@ -49,7 +49,7 @@ Chương này tổng hợp toàn bộ kết quả định lượng từ **Phần
 | **Vector hóa không gian** | BoW, TF-IDF (`1,2,3-gram`), Word2Vec (`PyTorch 64d`) | `BoW`: sparsity `98.78%`, sil=`0.0077`; `TF-IDF`: sparsity `98.65%`, sil=`0.0029`; **`Word2Vec`**: sparsity **`0%`**, **sil=`0.0170`** | Word2Vec tự cài bằng PyTorch nén chiều >`150×` và đạt Silhouette cao nhất, nhưng bị hiện tượng *mean-pooling collapse* (`cos ~ 0.95`). |
 | **Sentence Transformer (`Nâng cao`)** | TF-IDF (`1,2-gram`) vs `all-MiniLM-L6-v2` (`384d`) | `K-Means silhouette`: TF-IDF `0.0087` vs **MiniLM `0.0594`** (`~6.8×`); `LinearSVC F1`: **TF-IDF `0.8530`** vs MiniLM `0.7749` | `MiniLM` vượt trội ở gom cụm ngữ nghĩa, nhưng thua `TF-IDF` (`-7.81%`) ở phân loại review dài do bị cắt chuỗi tại `256` wordpieces. |
 
-### 2.3. Thảo luận đánh đổi & Hạn chế (Phần 2)
+### 2.3. Thảo luận đánh đổi & Hạn chế (Phần B)
 - **Giới hạn ngữ cảnh của Embedding tiền huấn luyện:** `all-MiniLM-L6-v2` tối ưu cho tương đồng ngữ nghĩa câu ngắn ($\le 256$ token), nên khi gặp bài review phim dài (> `230` từ trung bình) sẽ mất câu kết luận cuối bài và thua `TF-IDF (1,2-gram)` ở tác vụ phân loại cực tính.
 - **Lọc Stop words & Khử trùng lặp:** Trong phân tích cảm xúc thực tế, cần dùng danh sách *stop words* tùy chỉnh (giữ lại `not`, `no`, `never`) và khử `418` bản ghi trùng lặp trước khi chia `Train / Test` để loại bỏ hoàn toàn nguy cơ rò rỉ dữ liệu.
 
@@ -57,7 +57,7 @@ Chương này tổng hợp toàn bộ kết quả định lượng từ **Phần
 
 ## 3. Đối chiếu Tổng thể giữa Dữ liệu Bảng và Văn bản
 
-| Khía cạnh | Phần 1 — Dữ liệu Dạng Bảng (*Tabular*) | Phần 2 — Dữ liệu Văn bản (*Text*) |
+| Khía cạnh | Phần A — Dữ liệu Dạng Bảng (*Tabular*) | Phần B — Dữ liệu Văn bản (*Text*) |
 | :--- | :--- | :--- |
 | **Nguồn nhiễu đặc trưng** | Placeholder số (`365243.0`, `-1`), giá trị âm lỗi (`-0.9`), thiếu có cấu trúc MAR và biến rò rỉ hậu nghiệm. | Thẻ HTML `<br />` (`58.4%`), dấu câu dính từ, hư từ áp đảo và đuôi từ hiếm Zipf ($\alpha = 1.74$). |
 | **Thách thức quy mô & chiều** | Số dòng rất lớn (`1.32M` dòng) nhưng số chiều gọn (`25` đặc trưng) $\rightarrow$ dùng **Batch đối chứng + Chunk-based**. | Số dòng vừa (`50k` dòng) nhưng số chiều từ vựng khổng lồ (`~100k` từ thô) $\rightarrow$ dùng **BPE / TF-IDF / Embedding dày**. |
@@ -68,7 +68,7 @@ Chương này tổng hợp toàn bộ kết quả định lượng từ **Phần
 
 ## 4. Kết luận & Bài học Rút ra
 
-- **Không có kỹ thuật tiền xử lý "vạn năng":** Mọi quyết định trong pipeline phải xuất phát từ kiểm định thống kê (`D'Agostino-Pearson`, `Little's MCAR`, `KS test`, `Levene`, `VIF`, `Mann-Whitney U`) gắn liền với đặc thù bài toán — ví dụ giữ lại khoản vay ngoại lai giá trị lớn và biến cờ `0/1` ở Phần 1, hay bảo toàn từ phủ định và để ý giới hạn `256` token ở Phần 2.
+- **Không có kỹ thuật tiền xử lý "vạn năng":** Mọi quyết định trong pipeline phải xuất phát từ kiểm định thống kê (`D'Agostino-Pearson`, `Little's MCAR`, `KS test`, `Levene`, `VIF`, `Mann-Whitney U`) gắn liền với đặc thù bài toán — ví dụ giữ lại khoản vay ngoại lai giá trị lớn và biến cờ `0/1` ở Phần A, hay bảo toàn từ phủ định và để ý giới hạn `256` token ở Phần B.
 - **Phân tách chiến lược xử lý theo quy mô dữ liệu:** Kết hợp **lấy mẫu phân tầng cố định** cho EDA/đối chứng thuật toán $O(n^2)$ với **xử lý theo chunk (`Global Fit + Chunk-wise Transform`)** cho pipeline chính $O(n)$ đảm bảo đồng thời tính học thuật, hiệu năng RAM và bảo toàn `100%` dữ liệu sạch đầu ra.
 - **Chống rò rỉ dữ liệu là nguyên tắc sống còn:** Khóa ranh giới `Train / Test` phân tầng ngay từ đầu trước mọi bước học tham số và luôn đánh giá trên tập `Test` gốc chưa tái cân bằng là điều kiện bắt buộc để kết quả phản ánh trung thực năng lực mô hình ngoài thực tế.
 
@@ -76,8 +76,8 @@ Chương này tổng hợp toàn bộ kết quả định lượng từ **Phần
 
 ## 5. Tài liệu & Nguồn dữ liệu Tham khảo
 
-- **Dữ liệu Phần 1 (Tabular):** [Home Credit Default Risk (`previous_application.csv`) — Kaggle](https://www.kaggle.com/competitions/home-credit-default-risk/data)
-- **Dữ liệu Phần 2 (Text):** [IMDB Dataset of 50K Movie Reviews — Hugging Face](https://huggingface.co/datasets/Q-b1t/IMDB-Dataset-of-50K-Movie-Reviews-Backup)
-- **Mô hình tiền huấn luyện (Phần 2):** [Sentence Transformer `all-MiniLM-L6-v2` — Hugging Face](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
+- **Dữ liệu Phần A (Tabular):** [Home Credit Default Risk (`previous_application.csv`) — Kaggle](https://www.kaggle.com/competitions/home-credit-default-risk/data)
+- **Dữ liệu Phần B (Text):** [IMDB Dataset of 50K Movie Reviews — Hugging Face](https://huggingface.co/datasets/Q-b1t/IMDB-Dataset-of-50K-Movie-Reviews-Backup)
+- **Mô hình tiền huấn luyện (Phần B):** [Sentence Transformer `all-MiniLM-L6-v2` — Hugging Face](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
 - **Đề bài gốc:** [Course Lab Book — Data Preprocessing (HCMUS CS)](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/)
 - **Tham khảo EDA Home Credit:** [Home Credit Complete EDA + Feature Importance — Kaggle (codename007)](https://www.kaggle.com/code/codename007/home-credit-complete-eda-feature-importance#6.-Pearson-Correlation-of-features)
