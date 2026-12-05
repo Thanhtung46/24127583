@@ -7,26 +7,26 @@ project:
   toc:
     - file: index.md
       title: Giới thiệu Đồ án
-    - title: "Phần 1: Dữ liệu Dạng Bảng (Tabular)"
+    - file: part_a.md
+      title: "Phần A: Dữ liệu Dạng Bảng (Tabular)"
       children:
         - file: 01_EDA_tabular.ipynb
-          title: "Chương 1: Phân tích Khám phá (EDA)"
+          title: "Phần I: Phân tích Thống kê Khám phá (EDA)"
         - file: 02_preprocessing_tabular.ipynb
-          title: "Chương 2: Pipeline Tiền xử lý & Đánh giá"
-    - title: "Phần 2: Dữ liệu Văn bản (Text)"
+          title: "Phần II: Pipeline Tiền xử lý & Đánh giá Định lượng"
+    - file: part_b.md
+      title: "Phần B: Dữ liệu Văn bản (Text)"
       children:
         - file: 03_EDA_text.ipynb
-          title: "Chương 3: Phân tích Văn bản (Text EDA)"
+          title: "Phần I: Phân tích Thống kê Văn bản (Text EDA)"
         - file: 04_preprocessing_text.ipynb
-          title: "Chương 4: Pipeline Tiền xử lý Văn bản"
-    - title: "Tổng kết"
-      children:
-        - file: report.md
-          title: "Chương 5: Báo cáo Tổng hợp & Thảo luận"
+          title: "Phần II: Pipeline Tiền xử lý & Đánh giá Văn bản"
+    - file: report.md
+      title: "Báo cáo Tổng hợp & Thảo luận"
 site:
   title: Đồ án Tiền xử lý Dữ liệu — 24127583
   options:
     logo: ''
     folders: false
-    outline_maxdepth: 2
+    outline_maxdepth: 1
   template: book-theme
